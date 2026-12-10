@@ -396,5 +396,71 @@ document.querySelectorAll('.ba').forEach(function(ba){
   if(form){ new IntersectionObserver(function(e){ formVisible = e[0].isIntersecting; update(); }, {threshold:0.25}).observe(form); }
 })();
 </script>
+  <script>
+(function(){
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.innerHTML = '<button class="lb-close" aria-label="Close">&times;</button><button class="lb-nav lb-p" aria-label="Previous">&#8249;</button><div class="lb-stage"></div><button class="lb-nav lb-n" aria-label="Next">&#8250;</button>';
+  document.body.appendChild(lb);
+  var stage = lb.querySelector('.lb-stage');
+  var list = [], idx = 0;
+
+  function openLb(){ lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb(){ lb.classList.remove('open'); stage.innerHTML = ''; document.body.style.overflow = ''; }
+  function showPhoto(){
+    stage.innerHTML = '';
+    var i = new Image(); i.src = list[idx]; i.className = 'lb-img'; i.alt = 'M&M Renos project photo';
+    stage.appendChild(i);
+  }
+  function step(d){ if(lb.classList.contains('single')) return; idx = (idx + d + list.length) % list.length; showPhoto(); }
+
+  /* Gallery photos */
+  document.getElementById('galScroll').addEventListener('click', function(e){
+    if(e.target.tagName !== 'IMG') return;
+    var imgs = Array.prototype.slice.call(this.querySelectorAll('img'));
+    list = imgs.map(function(x){ return x.src; });
+    idx = imgs.indexOf(e.target);
+    lb.classList.remove('single');
+    showPhoto(); openLb();
+  });
+
+  /* Before/after sliders */
+  document.querySelectorAll('.ba').forEach(function(ba){
+    var b = document.createElement('button');
+    b.className = 'ba-zoom'; b.setAttribute('aria-label', 'Enlarge');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+    ba.appendChild(b);
+    b.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var after = ba.querySelector('.ba-after').src;
+      var before = ba.querySelector('.ba-before').src;
+      lb.classList.add('single');
+      stage.innerHTML = '<div class="ba" style="--pos:50%"><img class="ba-after" src="'+after+'" alt="After"><img class="ba-before" src="'+before+'" alt="Before"><span class="ba-tag ba-tag-before">Before</span><span class="ba-tag ba-tag-after">After</span><div class="ba-handle"></div><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>';
+      var box = stage.querySelector('.ba');
+      var r = box.querySelector('.ba-range');
+      r.addEventListener('input', function(){ box.style.setProperty('--pos', r.value + '%'); });
+      var im = new Image();
+      im.onload = function(){
+        var ratio = im.naturalWidth / im.naturalHeight;
+        box.style.aspectRatio = ratio;
+        box.style.width = 'min(92vw, ' + (86 * ratio) + 'vh)';
+      };
+      im.src = after;
+      openLb();
+    });
+  });
+
+  lb.querySelector('.lb-close').onclick = closeLb;
+  lb.querySelector('.lb-p').onclick = function(){ step(-1); };
+  lb.querySelector('.lb-n').onclick = function(){ step(1); };
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target === stage) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') step(-1);
+    if(e.key === 'ArrowRight') step(1);
+  });
+})();
+</script>
 </body>
 </html>
