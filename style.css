@@ -348,3 +348,6 @@ html{scroll-behavior:smooth}
   .gal-btn{display:none}
   .gal-scroll img{flex-basis:80%}
 }
+@media (min-width:769px){
+  .sticky-cta{display:none!important}
+}
