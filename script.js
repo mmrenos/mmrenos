@@ -3,6 +3,93 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 document.querySelectorAll('.nav nav a').forEach(a =>
   a.addEventListener('click', () => document.body.classList.remove('open')));
 
+/* Scroll fade-in */
+document.documentElement.classList.add('js');
+const fadeEls = document.querySelectorAll('.card,.step,.review,.stat,.faq details,.intro p');
+fadeEls.forEach(el => el.classList.add('fade'));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => io.observe(el));
+
+/* Lightbox with zoom, pan, pinch */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+let scale = 1, tx = 0, ty = 0, moved = false, startDist = 0, startScale = 1;
+const pts = new Map();
+
+function apply() { lbImg.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; }
+function setScale(s) {
+  scale = Math.min(5, Math.max(1, s));
+  if (scale === 1) { tx = 0; ty = 0; }
+  lbImg.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+  apply();
+}
+function openLB(src, alt) {
+  lbImg.src = src; lbImg.alt = alt || '';
+  scale = 1; tx = 0; ty = 0; apply();
+  lb.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeLB() {
+  lb.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.zoomable').forEach(img =>
+  img.addEventListener('click', () => openLB(img.currentSrc || img.src, img.alt)));
+
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+lb.querySelector('.lb-x').addEventListener('click', closeLB);
+lb.querySelectorAll('[data-z]').forEach(b =>
+  b.addEventListener('click', e => { e.stopPropagation(); setScale(scale + parseFloat(b.dataset.z)); }));
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('show')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === '+' || e.key === '=') setScale(scale + 0.5);
+  if (e.key === '-') setScale(scale - 0.5);
+});
+lb.addEventListener('wheel', e => {
+  e.preventDefault();
+  setScale(scale + (e.deltaY < 0 ? 0.4 : -0.4));
+}, { passive: false });
+
+lbImg.addEventListener('pointerdown', e => {
+  lbImg.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  moved = false;
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    startDist = Math.hypot(a.x - b.x, a.y - b.y);
+    startScale = scale;
+  }
+});
+lbImg.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const p = pts.get(e.pointerId);
+  if (pts.size === 2) {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const [a, b] = [...pts.values()];
+    setScale(startScale * Math.hypot(a.x - b.x, a.y - b.y) / startDist);
+    moved = true;
+    return;
+  }
+  if (scale > 1) {
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    tx += dx; ty += dy; apply();
+  }
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+});
+['pointerup', 'pointercancel'].forEach(t =>
+  lbImg.addEventListener(t, e => pts.delete(e.pointerId)));
+lbImg.addEventListener('click', e => {
+  e.stopPropagation();
+  if (moved) return;
+  setScale(scale > 1 ? 1 : 2.5);
+});
+
+/* Quote form */
 const form = document.getElementById('quoteForm');
 const status = document.getElementById('formStatus');
 form.addEventListener('submit', async e => {
