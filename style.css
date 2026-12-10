@@ -521,3 +521,5 @@ img[src*="workwell-logo"]{
   margin-left:auto !important;
   margin-right:auto !important;
 }
+.gal-wrap{min-width:0;overflow:hidden}
+.gal-scroll{flex:1 1 0;min-width:0;width:100%;max-width:100%}
