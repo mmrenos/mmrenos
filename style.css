@@ -1,0 +1,61 @@
+:root{--navy:#0b2a6b;--blue:#1a73d9;--ink:#101828;--bg:#fff;--alt:#f4f7fc;--gold:#c9a24b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;color:var(--ink);line-height:1.6;background:var(--bg)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--navy);line-height:1.1}
+a{color:var(--blue)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;background:#000;border-bottom:1px solid #1b2a4a}
+.brand img{height:56px;display:block}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500}
+.nav nav a:hover{color:var(--gold)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+.btn{display:inline-block;background:var(--navy);color:#fff!important;padding:14px 30px;border-radius:2px;text-decoration:none;font-weight:600;border:1px solid var(--navy);cursor:pointer;font-size:1rem;transition:.2s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.small{padding:8px 18px;background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;border:1px solid #fff}
+.btn.ghost:hover{background:#fff;color:var(--navy)!important}
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 5% 60px;color:#fff;background:linear-gradient(rgba(5,15,40,.72),rgba(5,15,40,.8)),url('images/basement-after.jpg') center/cover}
+.hero-inner{max-width:760px}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);margin:10px 0 18px}
+.lead{font-size:1.2rem;opacity:.92;margin-bottom:30px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:var(--gold);font-weight:600}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);color:#fff;text-align:center;padding:36px 5%;gap:20px}
+.stats strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff}
+.stats span{font-size:.9rem;opacity:.8}
+.section{padding:90px 5%;max-width:1200px;margin:auto}
+.alt{background:var(--alt);max-width:none}
+.alt>*{max-width:1200px;margin-left:auto;margin-right:auto}
+.section h2{font-size:clamp(2rem,4vw,3rem);margin:6px 0 34px}
+.center{text-align:center}.center .narrow{margin:0 auto 28px}
+.narrow{max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;padding:30px;border:1px solid #e3e8f2;border-top:3px solid var(--navy);transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(11,42,107,.12)}
+.card h3{font-size:1.6rem;margin-bottom:8px}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+figure{position:relative;overflow:hidden;background:#000}
+figure img{width:100%;height:340px;object-fit:cover;display:block;transition:.4s}
+figure:hover img{transform:scale(1.04)}
+figcaption{position:absolute;left:0;bottom:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.9rem}
+.single{margin-top:18px}.single figure{max-width:420px}
+.about p{margin-bottom:14px;max-width:700px}
+.workwell{font-weight:600;margin-top:20px}
+.quote-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.contact{list-style:none;margin-top:20px}.contact li{margin:8px 0}
+form{display:grid;gap:14px;background:#fff;padding:30px;border:1px solid #e3e8f2}
+label{display:grid;gap:6px;font-weight:500;font-size:.9rem}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #c9d2e3;border-radius:2px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+#formStatus{font-weight:600}
+footer{background:#000;color:#cfd6e6;text-align:center;padding:40px 5%;font-size:.9rem}
+footer a{color:#7db4ff}.flogo{height:80px;margin-bottom:10px}
+@media(max-width:800px){
+ .menu-btn{display:block}
+ .nav nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#000;padding:20px;gap:18px}
+ body.open .nav nav{display:flex}
+ .stats{grid-template-columns:1fr}
+ .quote-wrap{grid-template-columns:1fr}
+ figure img{height:260px}
+}
