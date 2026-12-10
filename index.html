@@ -375,15 +375,78 @@ var galleryPhotos = [
   "reno6.jpg","reno7.jpg","reno8.jpg","reno9.jpg","reno10.jpg","stairs.jpg","reno11.jpg","reno12.jpg","reno13.jpg","reno14.jpg"
 ];
 var gs = document.getElementById('galScroll');
-galleryPhotos.forEach(function(f){
-  var i = document.createElement('img');
-  i.src = 'images/' + f; i.alt = 'M&M Renos completed renovation project'; i.loading = 'lazy';
-  gs.appendChild(i);
+for (var c = 0; c < 3; c++) {
+  galleryPhotos.forEach(function(f){
+    var i = document.createElement('img');
+    i.src = 'images/' + f;
+    i.alt = 'M&M Renos completed renovation project';
+    i.loading = 'lazy';
+    gs.appendChild(i);
+  });
+}
+var n = galleryPhotos.length;
+function setW(){ return gs.children[n].offsetLeft - gs.children[0].offsetLeft; }
+function centerGal(){ gs.scrollLeft = setW(); }
+centerGal();
+window.addEventListener('load', centerGal);
+window.addEventListener('resize', centerGal);
+gs.addEventListener('scroll', function(){
+  var w = setW();
+  if (gs.scrollLeft < w * 0.5) gs.scrollLeft += w;
+  else if (gs.scrollLeft > w * 1.5) gs.scrollLeft -= w;
 });
-document.querySelector('.gal-prev').onclick = function(){ gs.scrollBy({left:-gs.clientWidth*0.8}); };
-document.querySelector('.gal-next').onclick = function(){ gs.scrollBy({left: gs.clientWidth*0.8}); };
+document.querySelector('.gal-prev').onclick = function(){ gs.scrollBy({left:-gs.clientWidth*0.8, behavior:'smooth'}); };
+document.querySelector('.gal-next').onclick = function(){ gs.scrollBy({left: gs.clientWidth*0.8, behavior:'smooth'}); };
 
-  /* Before/after sliders */
+document.querySelectorAll('.ba').forEach(function(ba){
+  var r = ba.querySelector('.ba-range');
+  r.addEventListener('input', function(){ ba.style.setProperty('--pos', r.value + '%'); });
+});
+
+(function(){
+  var bar = document.getElementById('stickyCta');
+  var hero = document.querySelector('.hero');
+  var form = document.getElementById('quote');
+  var pastHero = false, formVisible = false;
+  function update(){ bar.classList.toggle('show', pastHero && !formVisible); }
+  if(hero){ new IntersectionObserver(function(e){ pastHero = !e[0].isIntersecting; update(); }).observe(hero); }
+  if(form){ new IntersectionObserver(function(e){ formVisible = e[0].isIntersecting; update(); }, {threshold:0.25}).observe(form); }
+})();
+
+(function(){
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.innerHTML = '<button class="lb-close" aria-label="Close">&times;</button><button class="lb-nav lb-p" aria-label="Previous">&#8249;</button><div class="lb-stage"></div><button class="lb-nav lb-n" aria-label="Next">&#8250;</button>';
+  document.body.appendChild(lb);
+  var stage = lb.querySelector('.lb-stage');
+  var list = [], idx = 0;
+
+  function openLb(){ lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb(){ lb.classList.remove('open'); stage.innerHTML = ''; document.body.style.overflow = ''; }
+  function showPhoto(){
+    stage.innerHTML = '';
+    var i = new Image(); i.src = list[idx]; i.className = 'lb-img'; i.alt = 'M&M Renos project photo';
+    stage.appendChild(i);
+  }
+  function step(d){ if(lb.classList.contains('single')) return; idx = (idx + d + list.length) % list.length; showPhoto(); }
+
+  gs.addEventListener('click', function(e){
+    if(e.target.tagName !== 'IMG') return;
+    var imgs = Array.prototype.slice.call(gs.querySelectorAll('img'));
+    list = imgs.slice(0, galleryPhotos.length).map(function(x){ return x.src; });
+    idx = imgs.indexOf(e.target) % galleryPhotos.length;
+    lb.classList.remove('single');
+    showPhoto(); openLb();
+  });
+
+  document.querySelectorAll('.single figure img').forEach(function(img){
+    img.addEventListener('click', function(){
+      list = [img.src]; idx = 0;
+      lb.classList.add('single');
+      showPhoto(); openLb();
+    });
+  });
+
   document.querySelectorAll('.ba').forEach(function(ba){
     var b = document.createElement('button');
     b.className = 'ba-zoom'; b.setAttribute('aria-label', 'Enlarge');
