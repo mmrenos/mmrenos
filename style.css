@@ -208,7 +208,6 @@ h1,h2,h3,.stat strong{font-family:'Montserrat',sans-serif;font-variant-numeric:l
   text-transform:uppercase;
 }
 .stat strong{font-size:clamp(2rem,4vw,3.2rem);font-weight:800}
-}
 .workwell{
   background:linear-gradient(135deg,#0a1f4d 0%,#0d2b6b 100%);
   padding:80px 5%;
@@ -291,7 +290,6 @@ section.workwell{
   box-shadow:0 8px 20px rgba(0,0,0,.3);
 }
 .ww-btn{transition:all .2s ease}
-}
 /* "Renovations done right" section: slight tint + tighter bottom */
 .section:has(+ #services){
   background:#eef3fb!important;
@@ -393,7 +391,6 @@ html{scroll-behavior:smooth}
 .lb-p{left:14px}
 .lb-n{right:14px}
 .lb.single .lb-nav{display:none}
-}
 /* Project titles inside the image, top-left */
 .ba-grid figure{position:relative}
 .ba-grid figcaption{
@@ -523,7 +520,6 @@ img[src*="workwell-logo"]{
     transform:scale(1);
     filter:drop-shadow(0 0 14px rgba(220,38,38,.6));
   }
-}
 }
 @media (prefers-reduced-motion:reduce){
   img[src*="workwell-logo"]{animation:none}
