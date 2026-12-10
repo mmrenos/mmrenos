@@ -5,12 +5,25 @@ document.querySelectorAll('.nav nav a').forEach(a =>
 
 /* Scroll fade-in */
 document.documentElement.classList.add('js');
-const fadeEls = document.querySelectorAll('.card,.step,.review,.stat,.faq details,.intro p');
+const fadeEls = document.querySelectorAll('.card,.step,.stat,.faq details,.intro p');
 fadeEls.forEach(el => el.classList.add('fade'));
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
 fadeEls.forEach(el => io.observe(el));
+
+/* Reviews carousel */
+const track = document.getElementById('reviewTrack');
+if (track) {
+  const step = () => track.querySelector('.review').offsetWidth + 22;
+  document.querySelector('.car-btn.next').addEventListener('click', () => {
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 10;
+    track.scrollBy({ left: end ? -track.scrollWidth : step(), behavior: 'smooth' });
+  });
+  document.querySelector('.car-btn.prev').addEventListener('click', () => {
+    track.scrollBy({ left: track.scrollLeft <= 10 ? track.scrollWidth : -step(), behavior: 'smooth' });
+  });
+}
 
 /* Lightbox with zoom, pan, pinch */
 const lb = document.getElementById('lightbox');
