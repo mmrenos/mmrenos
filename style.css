@@ -488,3 +488,15 @@ html,body{overflow-x:hidden}
 #area .eyebrow{
   text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7);
 }
+/* WorkWell logo breathing */
+img[src*="workwell-logo"]{
+  animation:breathe 5s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.93)}
+  50%{transform:scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  img[src*="workwell-logo"]{animation:none}
+}
