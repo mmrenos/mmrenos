@@ -249,3 +249,13 @@ h1,h2,h3,.stat strong{font-family:'Montserrat',sans-serif;font-variant-numeric:l
   text-decoration:none;
 }
 .ww-btn:hover{background:#fff;color:#0a1f4d}
+section.workwell{
+  display:block;
+  background:#0a1f4d!important;
+  background-image:linear-gradient(135deg,#0a1f4d 0%,#0d2b6b 100%)!important;
+  padding:80px 5%!important;
+  text-align:center!important;
+  border-top:3px solid #c9a24d!important;
+  border-bottom:3px solid #c9a24d!important;
+}
+section.workwell .ww-inner{max-width:760px;margin:0 auto}
