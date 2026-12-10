@@ -362,5 +362,39 @@
 </div>
 
 <script src="script.js"></script>
+  <div class="sticky-cta" id="stickyCta">
+  <a class="cta-call" href="tel:+15196369023">Call Now</a>
+  <a class="cta-quote" href="#quote">Free Quote</a>
+</div>
+
+<script>
+var galleryPhotos = [
+  "reno1.jpg","reno2.jpg","reno3.jpg","reno4.jpg","reno5.jpg",
+  "reno6.jpg","reno7.jpg","reno8.jpg","reno9.jpg","reno10.jpg","stairs.jpg"
+];
+var gs = document.getElementById('galScroll');
+galleryPhotos.forEach(function(f){
+  var i = document.createElement('img');
+  i.src = 'images/' + f; i.alt = 'M&M Renos completed renovation project'; i.loading = 'lazy';
+  gs.appendChild(i);
+});
+document.querySelector('.gal-prev').onclick = function(){ gs.scrollBy({left:-gs.clientWidth*0.8}); };
+document.querySelector('.gal-next').onclick = function(){ gs.scrollBy({left: gs.clientWidth*0.8}); };
+
+document.querySelectorAll('.ba').forEach(function(ba){
+  var r = ba.querySelector('.ba-range');
+  r.addEventListener('input', function(){ ba.style.setProperty('--pos', r.value + '%'); });
+});
+
+(function(){
+  var bar = document.getElementById('stickyCta');
+  var hero = document.querySelector('.hero');
+  var form = document.getElementById('quote');
+  var pastHero = false, formVisible = false;
+  function update(){ bar.classList.toggle('show', pastHero && !formVisible); }
+  if(hero){ new IntersectionObserver(function(e){ pastHero = !e[0].isIntersecting; update(); }).observe(hero); }
+  if(form){ new IntersectionObserver(function(e){ formVisible = e[0].isIntersecting; update(); }, {threshold:0.25}).observe(form); }
+})();
+</script>
 </body>
 </html>
