@@ -396,3 +396,11 @@ html{scroll-behavior:smooth}
   background:none!important;
   text-shadow:0 1px 4px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6);
 }
+footer{
+  box-shadow:0 0 0 100vmax #0a0a0a;
+  clip-path:inset(0 -100vmax);
+}
+#find-us{
+  box-shadow:0 0 0 100vmax #0b1f3a;
+  clip-path:inset(0 -100vmax);
+}
