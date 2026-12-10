@@ -444,3 +444,37 @@ html,body{overflow-x:hidden}
     linear-gradient(rgba(11,31,58,.65),rgba(11,31,58,.65)),
     url("images/reno10.jpg") center center/cover no-repeat !important;
 }
+/* "Where we work" with darkened photo background */
+#area{
+  position:relative;
+  isolation:isolate;
+  background:none!important;
+  padding-top:70px!important;
+  padding-bottom:70px;
+}
+#area::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  margin-left:-50vw;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
+    url("images/reno14.jpg") center top/100vw auto no-repeat,
+    #0b1f3a;
+}
+#area h2{color:#fff!important}
+#area .eyebrow{color:#c9a24b!important}
+#area p{color:#fff}
+
+@media (max-width:768px){
+  #area::before{
+    background:
+      linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
+      url("images/reno14.jpg") center/100% 100% no-repeat,
+      #0b1f3a;
+  }
+}
