@@ -120,3 +120,12 @@ form.addEventListener('submit', async e => {
     status.textContent = 'Something went wrong. Please call 519-636-9023.';
   }
 });
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('img[src*="logo.jpeg"]').forEach(function (img) {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+});
