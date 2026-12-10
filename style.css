@@ -163,5 +163,24 @@ footer a{color:#7db4ff}
 }
 .about>div{text-align:center}
 .about p{margin-left:auto;margin-right:auto}
+body{font-family:'Jost',sans-serif;font-size:17px;font-weight:400;letter-spacing:.01em}
+h1,h2,h3,.stat strong{font-family:'Playfair Display',serif;font-variant-numeric:lining-nums}
+input,select,textarea,button{font-family:'Jost',sans-serif}
+
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.18;letter-spacing:-.01em}
+.section h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.2;letter-spacing:-.01em}
+.card h3{font-size:1.4rem;line-height:1.25}
+.step h3{font-size:1.3rem;line-height:1.25}
+.stat strong{font-size:clamp(2.4rem,4.4vw,3.8rem)}
+
+.eyebrow{letter-spacing:.32em;font-weight:500;font-size:.75rem}
+.nav nav a{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:500}
+.btn{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:500;padding:16px 34px}
+.btn.small{padding:10px 20px}
+.chips li{letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.lead{font-weight:400;letter-spacing:.02em;line-height:1.7}
+.stat span{text-transform:uppercase;letter-spacing:.16em;font-size:.9rem}
+.review .stars{letter-spacing:4px}
+.review strong,.faq summary{font-family:'Jost',sans-serif;font-weight:500}
 .faq{margin-left:auto;margin-right:auto}
 .single{display:flex;justify-content:center}
