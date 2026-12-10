@@ -126,20 +126,65 @@
   </div>
 </section>
 
-<section id="work" class="section">
-  <p class="eyebrow">Real projects</p>
-  <h2>Before &amp; After Gallery</h2>
-  <p class="sub">Tap or click any photo to enlarge it and zoom in.</p>
-  <div class="ba">
-    <figure><img class="zoomable" src="images/hallway-before.jpg" alt="Hallway with old tile flooring before renovation in London, Ontario" loading="lazy"><figcaption>Before</figcaption></figure>
-    <figure><img class="zoomable" src="images/hallway-after.jpg" alt="Hallway after new vinyl plank flooring installation" loading="lazy"><figcaption>After: Hallway &amp; bedrooms flooring</figcaption></figure>
-    <figure><img class="zoomable" src="images/basement-before.jpg" alt="Basement with old carpet removed before new flooring" loading="lazy"><figcaption>Before</figcaption></figure>
-    <figure><img class="zoomable" src="images/basement-after.jpg" alt="Basement after new plank flooring installation" loading="lazy"><figcaption>After: Basement flooring</figcaption></figure>
-    <figure><img class="zoomable" src="images/bathroom-before.jpg" alt="Outdated bathroom before renovation" loading="lazy"><figcaption>Before</figcaption></figure>
-    <figure><img class="zoomable" src="images/bathroom-after.jpg" alt="Renovated bathroom with tiled shower, new vanity and flooring" loading="lazy"><figcaption>After: Bathroom renovation</figcaption></figure>
+<!-- BEFORE & AFTER -->
+<section class="ba-section" id="before-after">
+  <div class="ba-inner">
+    <p class="ba-eyebrow">Our Work</p>
+    <h2>See the Difference</h2>
+    <p class="ba-intro">Real projects from real London, Ontario homes. Drag the slider to see each space before and after.</p>
+
+    <div class="ba-grid">
+      <figure>
+        <div class="ba" style="--pos:50%">
+          <img class="ba-after" src="images/basement-after.jpg" alt="Basement after renovation" loading="lazy">
+          <img class="ba-before" src="images/basement-before.jpg" alt="Basement before renovation" loading="lazy">
+          <span class="ba-tag ba-tag-before">Before</span>
+          <span class="ba-tag ba-tag-after">After</span>
+          <div class="ba-handle"></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare basement before and after">
+        </div>
+        <figcaption><strong>Basement Renovation</strong><span>Finished, comfortable living space</span></figcaption>
+      </figure>
+
+      <figure>
+        <div class="ba" style="--pos:50%">
+          <img class="ba-after" src="images/bathroom-after.jpg" alt="Bathroom after renovation" loading="lazy">
+          <img class="ba-before" src="images/bathroom-before.jpg" alt="Bathroom before renovation" loading="lazy">
+          <span class="ba-tag ba-tag-before">Before</span>
+          <span class="ba-tag ba-tag-after">After</span>
+          <div class="ba-handle"></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare bathroom before and after">
+        </div>
+        <figcaption><strong>Bathroom Renovation</strong><span>A fresh, modern update</span></figcaption>
+      </figure>
+
+      <figure>
+        <div class="ba" style="--pos:50%">
+          <img class="ba-after" src="images/hallway-after.jpg" alt="Hallway after renovation" loading="lazy">
+          <img class="ba-before" src="images/hallway-before.jpg" alt="Hallway before renovation" loading="lazy">
+          <span class="ba-tag ba-tag-before">Before</span>
+          <span class="ba-tag ba-tag-after">After</span>
+          <div class="ba-handle"></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare hallway before and after">
+        </div>
+        <figcaption><strong>Hallway Makeover</strong><span>New flooring and finishing</span></figcaption>
+      </figure>
+    </div>
   </div>
-  <div class="single">
-    <figure><img class="zoomable" src="images/stairs-after.jpg" alt="Staircase finished with new flooring and trim" loading="lazy"><figcaption>Stair flooring &amp; trim</figcaption></figure>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gal-section" id="gallery">
+  <div class="gal-inner">
+    <p class="ba-eyebrow">Gallery</p>
+    <h2>Finished Projects</h2>
+    <p class="ba-intro">Swipe or use the arrows to browse more of our work.</p>
+
+    <div class="gal-wrap">
+      <button class="gal-btn gal-prev" aria-label="Scroll left">&#8249;</button>
+      <div class="gal-scroll" id="galScroll"></div>
+      <button class="gal-btn gal-next" aria-label="Scroll right">&#8250;</button>
+    </div>
   </div>
 </section>
 
