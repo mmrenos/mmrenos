@@ -294,7 +294,7 @@ section.workwell{
 }
 /* "Renovations done right" section: slight tint + tighter bottom */
 .section:has(+ #services){
-  background:#f4f7fc!important;
+  background:#eef3fb!important;
   padding-bottom:40px!important;
 }
 
