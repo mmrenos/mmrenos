@@ -291,3 +291,13 @@ section.workwell{
   box-shadow:0 8px 20px rgba(0,0,0,.3);
 }
 .ww-btn{transition:all .2s ease}
+/* tighten the "Renovations done right" section */
+.section:has(+ #services){
+  padding-bottom:30px!important;
+}
+
+/* "What we do" section: slight tint + less top space */
+#services{
+  background:#f4f7fc!important;
+  padding-top:50px!important;
+}
