@@ -507,20 +507,17 @@ img[src*="workwell-logo"]{
 @media (prefers-reduced-motion:reduce){
   img[src*="workwell-logo"]{animation:none}
 }
-/* Center the FAQ boxes */
-#faq details,
-#faq .faq-item{
+/* Center FAQ boxes */
+#faq details{
   width:100%;
   max-width:760px;
   margin-left:auto !important;
   margin-right:auto !important;
   box-sizing:border-box;
 }
-#faq .faq-list,
-#faq .faq-wrap,
-#faq .wrap,
-#faq .container{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+#faq > div,
+#faq .faq-list{
+  max-width:760px;
+  margin-left:auto !important;
+  margin-right:auto !important;
 }
