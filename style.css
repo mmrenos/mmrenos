@@ -25,7 +25,7 @@ section{scroll-margin-top:130px}
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:190px 5% 80px;color:#fff;overflow:hidden;background:#050f28}
-.hero::before{content:"";position:absolute;inset:-5%;background:url('images/basement-after.jpg') center/cover;animation:kb 26s ease-in-out infinite alternate;z-index:0}
+.hero::before{content:"";position:absolute;inset:-5%;background:url('images/reno10.jpg') center/cover;animation:kb 26s ease-in-out infinite alternate;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 35%,rgba(201,162,75,.22),transparent 55%),linear-gradient(rgba(5,15,40,.74),rgba(5,15,40,.88))}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero-inner{position:relative;z-index:2;max-width:900px}
