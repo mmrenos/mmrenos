@@ -507,3 +507,23 @@ img[src*="workwell-logo"]{
 @media (prefers-reduced-motion:reduce){
   img[src*="workwell-logo"]{animation:none}
 }
+/* Center the FAQ section */
+#faq .wrap,
+#faq .container,
+#faq{
+  text-align:center;
+}
+#faq details{
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+}
+#faq summary{
+  text-align:center;
+  justify-content:center;
+}
+#faq details p{
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+}
