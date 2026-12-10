@@ -404,3 +404,27 @@ footer{
   box-shadow:0 0 0 100vmax #0b1f3a;
   clip-path:inset(0 -100vmax);
 }
+/* "What we do" with darkened photo background */
+#services{
+  position:relative;
+  isolation:isolate;
+  background:none!important;
+  padding-top:70px!important;
+  padding-bottom:70px;
+  clip-path:inset(0 -100vmax);
+}
+#services::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-100vmax;
+  right:-100vmax;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
+    url("images/reno11.jpg") center/cover no-repeat;
+}
+#services h2{color:#fff!important}
+#services .eyebrow{color:#c9a24b!important}
+body{overflow-x:hidden}
