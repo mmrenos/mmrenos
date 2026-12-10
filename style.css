@@ -439,3 +439,8 @@ footer{
 }
 
 html,body{overflow-x:hidden}
+.hero{
+  background:
+    linear-gradient(rgba(11,31,58,.65),rgba(11,31,58,.65)),
+    url("images/reno10.jpg") center center/cover no-repeat !important;
+}
