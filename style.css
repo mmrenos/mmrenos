@@ -462,8 +462,8 @@ html,body{overflow-x:hidden}
   margin-left:-50vw;
   z-index:-1;
   background:
-    linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
-    url("images/reno14.jpg") center top/100vw auto no-repeat,
+    linear-gradient(rgba(11,31,58,.6),rgba(11,31,58,.6)),
+    url("images/reno14.jpg") center center/cover no-repeat,
     #0b1f3a;
 }
 #area h2{color:#fff!important}
@@ -472,9 +472,9 @@ html,body{overflow-x:hidden}
 
 @media (max-width:768px){
   #area::before{
-    background:
-      linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
-      url("images/reno14.jpg") center/100% 100% no-repeat,
+        background:
+      linear-gradient(rgba(11,31,58,.6),rgba(11,31,58,.6)),
+      url("images/reno14.jpg") center center/cover no-repeat,
       #0b1f3a;
   }
 }
