@@ -261,6 +261,6 @@ section.workwell{
 section.workwell .ww-inner{max-width:760px;margin:0 auto}
 .ww-logo-link .ww-logo{
   height:auto!important;
-  width:min(560px,88vw)!important;
+  width:min(700px,88vw)!important;
 }
 .ww-title{gap:26px}
