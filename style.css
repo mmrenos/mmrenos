@@ -411,21 +411,31 @@ footer{
   background:none!important;
   padding-top:70px!important;
   padding-bottom:70px;
-  clip-path:inset(0 -100vmax);
 }
 #services::before{
   content:"";
   position:absolute;
   top:0;
   bottom:0;
-  left:-100vmax;
-  right:-100vmax;
+  left:50%;
+  width:100vw;
+  margin-left:-50vw;
   z-index:-1;
-      background:
+  background:
     linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
     url("images/reno11.jpg") center top/100vw auto no-repeat,
     #0b1f3a;
 }
 #services h2{color:#fff!important}
 #services .eyebrow{color:#c9a24b!important}
-body{overflow-x:hidden}
+
+@media (max-width:768px){
+  #services::before{
+    background:
+      linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
+      url("images/reno11.jpg") center/100% 100% no-repeat,
+      #0b1f3a;
+  }
+}
+
+html,body{overflow-x:hidden}
