@@ -421,9 +421,10 @@ footer{
   left:-100vmax;
   right:-100vmax;
   z-index:-1;
-  background:
+    background:
     linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
-    url("images/reno11.jpg") center/cover no-repeat;
+    url("images/reno11.jpg") center top/100% auto no-repeat,
+    #0b1f3a;
 }
 #services h2{color:#fff!important}
 #services .eyebrow{color:#c9a24b!important}
