@@ -151,3 +151,10 @@ footer a{color:#7db4ff}
   .car-btn.prev{left:-6px}
   .car-btn.next{right:-6px}
 }
+.section>.eyebrow,
+.section>h2,
+.section>.sub{text-align:center}
+.about>div{text-align:center}
+.about p{margin-left:auto;margin-right:auto}
+.faq{margin-left:auto;margin-right:auto}
+.single{display:flex;justify-content:center}
