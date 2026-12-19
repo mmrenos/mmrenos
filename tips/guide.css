@@ -8,7 +8,7 @@ header a,small,.btn{font:700 12px/1.4 Montserrat,Arial,sans-serif;text-transform
 .btn{background:#d2ae60;color:#101d37;padding:15px 22px;display:inline-block;border-radius:2px}
 a{color:#143e75;text-underline-offset:4px}
 a:hover{text-decoration:underline}
-section{background:linear-gradient(105deg,#071530f7,#102547db),url(../images/reno14.jpg) center/cover;color:white;padding:68px max(5%,(100% - 1160px)/2) 116px;gap:6%}
+section{background:linear-gradient(105deg,#071530f7,#102547db),url(../images/web/reno14.webp) center/cover;color:white;padding:68px max(5%,(100% - 1160px)/2) 116px;gap:6%}
 section div{flex:1}
 small{color:#e7c47f;letter-spacing:.19em}
 small:before{content:"";display:inline-block;width:38px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}
@@ -36,7 +36,7 @@ article,footer{padding:30px 6%}article{margin-top:-36px}body{font-size:17px}figc
 }
 
 header nav{display:flex;align-items:center;gap:inherit;width:100%}
-.cover{background:linear-gradient(90deg,#091933f5,#10254799),url(../images/reno10.jpg) center 50%/cover;padding-bottom:140px}
+.cover{background:linear-gradient(90deg,#091933f5,#10254799),url(../images/web/reno10.webp) center 50%/cover;padding-bottom:140px}
 .cover h1{font-size:clamp(36px,5vw,68px)}
 .library{width:min(90%,1100px);margin:-82px auto 48px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .guide{background:white;color:#223554;text-decoration:none;box-shadow:0 15px 38px #09183321;display:flex;flex-direction:column;border-top:4px solid #d2ae60}
@@ -48,3 +48,5 @@ header nav{display:flex;align-items:center;gap:inherit;width:100%}
 .library+footer{width:min(90%,1100px)}
 :focus-visible{outline:3px solid #c89230;outline-offset:4px}
 @media(max-width:740px){.library{grid-template-columns:1fr}.cover{padding-bottom:115px}}
+
+@media(max-width:380px){header nav{gap:8px}header img{width:42px}header .btn{padding:10px 6px}}
