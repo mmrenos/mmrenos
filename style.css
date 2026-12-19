@@ -547,3 +547,5 @@ img[src*="workwell-logo"]{
 :focus-visible{outline:3px solid #ce9d38;outline-offset:4px}
 
 .service-link{color:inherit;text-underline-offset:5px;text-decoration-color:#b89546}.service-link:hover{color:#1854a1}
+
+#services .card{position:relative}#services .service-link::after{content:"";position:absolute;inset:0}#services .card:focus-within{outline:3px solid #b89546;outline-offset:3px}

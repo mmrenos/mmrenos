@@ -103,6 +103,46 @@
           "name": "Basement finishing and restoration",
           "url": "https://mmrenos.ca/basement-finishing/"
         }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Trim and baseboard installation",
+          "url": "https://mmrenos.ca/trim-installation/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Window and door installation",
+          "url": "https://mmrenos.ca/windows-doors/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Fence installation and deck building",
+          "url": "https://mmrenos.ca/fences-decks/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom built-ins and fireplace walls",
+          "url": "https://mmrenos.ca/custom-built-ins/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Drywall repair, painting and small home repairs",
+          "url": "https://mmrenos.ca/home-repairs/"
+        }
       }
     ]
   }
@@ -217,11 +257,11 @@
     <article class="card"><h3><a class="service-link" href="kitchen-renovations/">Kitchen Renovations</a></h3><p>From cabinet and countertop updates to full kitchen makeovers. We plan the layout, install the finishes and coordinate the details so your new kitchen looks sharp and works well every day.</p></article>
     <article class="card"><h3><a class="service-link" href="bathroom-renovations/">Bathroom Renovations</a></h3><p>Turn a dated bathroom into a modern space with new vanities, tiled showers, glass doors, flooring and fixtures. Careful waterproofing and finishing mean a bathroom that lasts.</p></article>
     <article class="card"><h3><a class="service-link" href="basement-finishing/">Basement Finishing &amp; Restoration</a></h3><p>Create extra living space, bedrooms or a rental-ready suite. We also handle basement restoration after water damage, and egress window installation to add light, safety and value.</p></article>
-    <article class="card"><h3>Trim &amp; Casing</h3><p>Baseboards, door and window casing and crown molding that give every room a polished, finished look. Clean cuts, tight joints and a smooth paint-ready surface.</p></article>
-    <article class="card"><h3>Door &amp; Window Installs</h3><p>Interior and exterior doors and windows, properly fitted, sealed and trimmed. Upgrades that improve comfort, curb appeal and energy efficiency.</p></article>
-    <article class="card"><h3>Fences &amp; Decks</h3><p>Durable, good-looking fences and decks built for Ontario weather. We also assemble and install gazebos and other outdoor features to help you enjoy your yard.</p></article>
-    <article class="card"><h3>Custom Builds</h3><p>Have a project in mind, like a custom fireplace feature wall, built-in shelving or a unique installation? We take your vision and build it, with regular updates along the way.</p></article>
-    <article class="card"><h3>&amp; So Much More</h3><p>Interior painting, drywall repair, ceiling updates, closet organizers and fixture swaps, plus the finishing touches and small jobs that tie a renovation together, and more. If it's on your list, ask. We'll give you an honest answer and a free quote.</p></article>
+    <article class="card"><h3><a class="service-link" href="trim-installation/">Trim &amp; Casing</a></h3><p>Baseboards, door and window casing and crown molding that give every room a polished, finished look. Clean cuts, tight joints and a smooth paint-ready surface.</p></article>
+    <article class="card"><h3><a class="service-link" href="windows-doors/">Door &amp; Window Installs</a></h3><p>Interior and exterior doors and windows, properly fitted, sealed and trimmed. Upgrades that improve comfort, curb appeal and energy efficiency.</p></article>
+    <article class="card"><h3><a class="service-link" href="fences-decks/">Fences &amp; Decks</a></h3><p>Durable, good-looking fences and decks built for Ontario weather. We also assemble and install gazebos and other outdoor features to help you enjoy your yard.</p></article>
+    <article class="card"><h3><a class="service-link" href="custom-built-ins/">Custom Builds &amp; Built-ins</a></h3><p>Have a project in mind, like a custom fireplace feature wall, built-in shelving or a unique installation? We take your vision and build it, with regular updates along the way.</p></article>
+    <article class="card"><h3><a class="service-link" href="home-repairs/">Painting, Drywall &amp; Home Repairs</a></h3><p>Interior painting, drywall repair, ceiling updates, closet organizers and fixture swaps, plus the finishing touches and small jobs that tie a renovation together, and more. If it's on your list, ask. We'll give you an honest answer and a free quote.</p></article>
   </div>
 </section>
 
@@ -448,7 +488,7 @@
           <option value="">Select…</option>
           <option>Flooring</option><option>Kitchen</option><option>Bathroom</option>
           <option>Basement</option><option>Trim / Casing</option><option>Doors / Windows</option>
-          <option>Fence / Deck</option><option>Commercial</option><option>Tiling / Backsplash</option><option>Other</option>
+          <option>Fence / Deck</option><option>Commercial</option><option>Tiling / Backsplash</option><option>Custom builds / Built-ins</option><option>Painting / Drywall / Home repairs</option><option>Other</option>
         </select>
       </label>
       <label>Tell us about your project<textarea name="message" rows="4" required></textarea></label>
@@ -490,7 +530,7 @@ for (var c = 0; c < 3; c++) {
     var i = document.createElement('img');
     i.dataset.full = 'images/' + f;
     i.src = 'images/web/' + f.replace('.jpg', '.webp');
-    i.alt = ["Blue bedroom with plank flooring","Finished basement recreation room","Bathtub and vanity","White cabinets with dark plank flooring","Renovated room with new flooring","Kitchen and adjoining living space","Bathroom vanity and tub","Fireplace feature wall","Open living area with glossy floor tiles","Double staircase and tiled entry","Finished staircase","Commercial interior under construction","Laundry appliances and cabinets","Exterior commercial project","Kitchen with open floor plan"][galleryPhotos.indexOf(f)];
+    i.alt = ["Blue bedroom with plank flooring","Finished basement recreation room","Bathtub and vanity","White cabinets with dark plank flooring","Renovated room with new flooring","Kitchen and adjoining living space","Bathroom vanity and tub","Slatted TV feature wall and floating cabinet","Open living area with glossy floor tiles","Double staircase and tiled entry","Finished staircase","Commercial interior under construction","Laundry appliances and cabinets","Exterior commercial project","Kitchen with open floor plan"][galleryPhotos.indexOf(f)];
     i.loading = 'lazy';
     gs.appendChild(i);
   });
