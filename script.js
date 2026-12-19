@@ -1,8 +1,15 @@
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-document.querySelectorAll('.nav nav a').forEach(a =>
-  a.addEventListener('click', () => document.body.classList.remove('open')));
-
+const menuButton = document.querySelector('.menu-btn');
+function toggleMenu(open) {
+  document.body.classList.toggle('open',open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton.addEventListener('click',()=>toggleMenu(!document.body.classList.contains('open')));
+document.querySelectorAll('#primary a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && document.body.classList.contains('open')) {toggleMenu(false);menuButton.focus();}
+});
 /* Scroll fade-in */
 document.documentElement.classList.add('js');
 const fadeEls = document.querySelectorAll('.card,.step,.stat,.faq details,.intro p');
