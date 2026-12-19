@@ -25,7 +25,7 @@ section{scroll-margin-top:130px}
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:190px 5% 80px;color:#fff;overflow:hidden;background:#050f28}
-.hero::before{content:"";position:absolute;inset:-5%;background:url('images/reno10.jpg') center/cover;animation:kb 26s ease-in-out infinite alternate;z-index:0}
+.hero::before{content:"";position:absolute;inset:-5%;background:url('images/web/reno10.webp') center/cover;animation:kb 26s ease-in-out infinite alternate;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 35%,rgba(201,162,75,.22),transparent 55%),linear-gradient(rgba(5,15,40,.74),rgba(5,15,40,.88))}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero-inner{position:relative;z-index:2;max-width:900px}
@@ -441,7 +441,7 @@ footer{
   z-index:-1;
   background:
     linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
-    url("images/reno11.jpg") center top/100vw auto no-repeat,
+    url("images/web/reno11.webp") center top/100vw auto no-repeat,
     #0b1f3a;
 }
 #services h2{color:#fff!important}
@@ -451,7 +451,7 @@ footer{
   #services::before{
     background:
       linear-gradient(rgba(11,31,58,.78),rgba(11,31,58,.78)),
-      url("images/reno11.jpg") center/100% 100% no-repeat,
+      url("images/web/reno11.webp") center/100% 100% no-repeat,
       #0b1f3a;
   }
 }
@@ -460,7 +460,7 @@ html,body{overflow-x:hidden}
 .hero{
   background:
     linear-gradient(rgba(11,31,58,.65),rgba(11,31,58,.65)),
-    url("images/reno10.jpg") center center/cover no-repeat !important;
+    url("images/web/reno10.webp") center center/cover no-repeat !important;
 }
 /* "Where we work" with darkened photo background */
 #area{
@@ -481,7 +481,7 @@ html,body{overflow-x:hidden}
   z-index:-1;
   background:
     linear-gradient(rgba(11,31,58,.6),rgba(11,31,58,.6)),
-    url("images/reno14.jpg") center center/cover no-repeat,
+    url("images/web/reno14.webp") center center/cover no-repeat,
     #0b1f3a;
 }
 #area h2{color:#fff!important}
@@ -492,7 +492,7 @@ html,body{overflow-x:hidden}
   #area::before{
         background:
       linear-gradient(rgba(11,31,58,.6),rgba(11,31,58,.6)),
-      url("images/reno14.jpg") center center/cover no-repeat,
+      url("images/web/reno14.webp") center center/cover no-repeat,
       #0b1f3a;
   }
 }
@@ -545,3 +545,5 @@ img[src*="workwell-logo"]{
 }
 @media(max-width:800px){.nav nav{max-height:calc(100dvh - 88px);overflow:auto}}
 :focus-visible{outline:3px solid #ce9d38;outline-offset:4px}
+
+.service-link{color:inherit;text-underline-offset:5px;text-decoration-color:#b89546}.service-link:hover{color:#1854a1}
